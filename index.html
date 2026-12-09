@@ -28,6 +28,8 @@
         --primary-hover: #007c93;
         --primary-on-dark: #4fc9e6;
         --primary-glow: #8cecff;
+        --vmg-red: #e70000;
+        --vmg-red-soft: rgba(231, 0, 0, 0.14);
         --rail-w: 260px;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -70,8 +72,8 @@
         left: var(--rail-w);
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-on-dark) 100%);
-        box-shadow: 0 0 14px rgba(79, 201, 230, 0.55);
+        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-on-dark) 55%, var(--vmg-red) 100%);
+        box-shadow: 0 0 14px rgba(79, 201, 230, 0.45);
         transform-origin: left;
         transform: scaleX(0.14);
         transition: transform 0.35s var(--ease);
@@ -115,9 +117,55 @@
         text-decoration: none;
       }
       .uanify-rail-logo img {
-        height: 22px;
+        height: 20px;
         width: auto;
         filter: brightness(0) invert(1);
+        display: block;
+      }
+      .co-brand-lockup {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .co-brand-x {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--vmg-red);
+      }
+      .vmg-rail-logo {
+        height: 20px;
+        width: auto;
+        display: block;
+      }
+      .vmg-accent-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(231, 0, 0, 0.14);
+        border: 1px solid rgba(231, 0, 0, 0.42);
+        color: #ff9c9c;
+        font-family: "DM Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .vmg-doc-client-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 11px;
+        border-radius: 8px;
+        background: #141417;
+        border-left: 3px solid var(--vmg-red);
+      }
+      .vmg-doc-client-pill img {
+        height: 18px;
+        width: auto;
         display: block;
       }
       .uanify-studio-tag {
@@ -394,6 +442,7 @@
         inset: 0;
         background:
           radial-gradient(circle at 82% 18%, rgba(0, 141, 165, 0.24), transparent 46%),
+          radial-gradient(circle at 14% 84%, rgba(231, 0, 0, 0.18), transparent 44%),
           linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
           linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
           linear-gradient(to top, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.72) 55%, rgba(9, 9, 11, 0.84) 100%);
@@ -1172,9 +1221,17 @@
     <aside class="left-rail" aria-label="Proposal Navigation">
       <div class="rail-top">
         <div class="brand-block">
-          <a href="#s1" onclick="setDocMode(false)" class="uanify-rail-logo" title="Uanify Software Engineering">
-            <img src="https://uanify.com/images/logo.svg" alt="Uanify" />
-          </a>
+          <div class="co-brand-lockup">
+            <a href="#s1" onclick="setDocMode(false)" class="uanify-rail-logo" title="Uanify Software Engineering">
+              <img src="https://uanify.com/images/logo.svg" alt="Uanify" />
+            </a>
+            <span class="co-brand-x" aria-hidden="true">×</span>
+            <img
+              src="https://vmgnext.com/wp-content/uploads/2025/09/Logo-Header.png"
+              alt="VMG NeXT Construction"
+              class="vmg-rail-logo"
+            />
+          </div>
           <div class="uanify-studio-tag">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Proposal · VMG NeXT</span>
@@ -1274,6 +1331,11 @@
           </div>
 
           <div style="margin: auto 0; padding: 28px 0">
+            <div class="vmg-accent-chip">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--vmg-red); display: inline-block"></span>
+              <span>Prepared Exclusively for VMG NeXT Construction</span>
+            </div>
+            <br />
             <span class="badge dark-badge">Utah Local SEO Evolution + AI Blog Auto-Publisher + Team 360° CMS</span>
             <h1 class="hero-title">
               Utah SEO Engine <em>&amp;</em><br />AI Autonomy.
@@ -1773,11 +1835,15 @@
           Download PDF ↓
         </button>
       </div>
-      <article class="formal-sheet" id="proposalPdfSheet">
+      <article class="formal-sheet" id="proposalPdfSheet" style="border-top: 4px solid var(--vmg-red)">
         <header class="doc-letterhead">
           <div>
             <div class="doc-uanify-brand">
               <img src="https://uanify.com/images/logo.svg" alt="Uanify" />
+              <span style="color: var(--vmg-red); font-weight: 800">×</span>
+              <span class="vmg-doc-client-pill">
+                <img src="https://vmgnext.com/wp-content/uploads/2025/09/Logo-Header.png" alt="VMG NeXT Construction" />
+              </span>
               <span style="color: var(--border)">|</span>
               <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); font-weight: 500">
                 Software Engineering &amp; AI Studio
