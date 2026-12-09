@@ -897,9 +897,24 @@
         font-family: "DM Mono", monospace;
         font-size: 0.84em;
         background: var(--card);
+        color: var(--fg);
         padding: 2px 6px;
-        border-radius: 4px;
+        border-radius: 5px;
         border: 1px solid var(--border);
+      }
+
+      .stat-card.dark code,
+      .slide-dark code {
+        background: rgba(79, 201, 230, 0.14);
+        color: var(--primary-on-dark);
+        border-color: rgba(79, 201, 230, 0.32);
+      }
+
+      .stat-card.dark .chip,
+      .slide-dark .chip {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.16);
+        color: #f9f9f7;
       }
 
       /* Responsive Tables & Interactive Hover Sheen */
