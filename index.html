@@ -7,21 +7,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #f5f3ef;
+        --bg: #f9f9f7;
         --surface: #ffffff;
-        --card: #faf9f7;
-        --fg: #18181c;
-        --body: #4b4f56;
-        --muted: #6b7078;
-        --border: #e6e3de;
-        --primary: #E70000;
-        --primary-on-dark: #ff5c5c;
-        --rail-w: 248px;
+        --card: #f6f6f5;
+        --obsidian: #09090b;
+        --obsidian-2: #111315;
+        --obsidian-3: #1b1c1e;
+        --fg: #09090b;
+        --body: #4f4f55;
+        --muted: #6c6c72;
+        --border: #dedee0;
+        --border-dark: #27272a;
+        --primary: #008da5;
+        --primary-hover: #007c93;
+        --primary-on-dark: #4fc9e6;
+        --primary-glow: #8cecff;
+        --rail-w: 260px;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
@@ -36,13 +42,14 @@
         scroll-snap-type: y mandatory;
         background: var(--bg);
         color: var(--fg);
-        font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
-        letter-spacing: -0.01em;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.015em;
+        -webkit-font-smoothing: antialiased;
       }
 
       html.doc-mode {
         scroll-snap-type: none;
-        background: #ebe8e2;
+        background: #f0f0ee;
       }
 
       body {
@@ -62,7 +69,8 @@
         left: var(--rail-w);
         right: 0;
         height: 3px;
-        background: var(--primary);
+        background: linear-gradient(90deg, var(--primary) 0%, var(--primary-on-dark) 100%);
+        box-shadow: 0 0 14px rgba(79, 201, 230, 0.55);
         transform-origin: left;
         transform: scaleX(0.14);
         transition: transform 0.35s var(--ease);
@@ -70,7 +78,7 @@
       }
 
       /* ===================================================================
-         LEFT VERTICAL SIDEBAR (FIXED VERTICAL INDEX)
+         LEFT VERTICAL SIDEBAR — UANIFY OBSIDIAN STUDIO RAIL
          =================================================================== */
       .left-rail {
         position: fixed;
@@ -79,13 +87,14 @@
         bottom: 0;
         width: var(--rail-w);
         z-index: 100;
-        background: var(--card);
-        border-right: 1px solid var(--border);
-        padding: 26px 18px 20px;
+        background: var(--obsidian);
+        border-right: 1px solid var(--border-dark);
+        padding: 24px 18px 20px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 18px;
+        color: #f9f9f7;
       }
 
       .rail-top {
@@ -95,26 +104,48 @@
       }
 
       .brand-block {
-        padding: 0 6px;
+        padding: 0 4px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
-      .brand {
-        font-size: 1.55rem;
-        font-weight: 600;
-        letter-spacing: -0.05em;
-        color: var(--fg);
+      .uanify-rail-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         text-decoration: none;
-        display: inline-block;
       }
-      .brand span {
-        color: var(--primary);
+      .uanify-rail-logo img {
+        height: 22px;
+        width: auto;
+        filter: brightness(0) invert(1);
+        display: block;
       }
-      .brand-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.63rem;
+      .uanify-studio-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.62rem;
         text-transform: uppercase;
         letter-spacing: 0.14em;
-        color: var(--muted);
-        margin-top: 2px;
+        color: var(--primary-on-dark);
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary-on-dark);
+        box-shadow: 0 0 0 3px rgba(79, 201, 230, 0.22);
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .brand-sub {
+        font-family: "DM Mono", monospace;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #8f8f96;
+        margin-top: 4px;
       }
 
       /* Switcher Presentation / Document */
@@ -122,7 +153,8 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 4px;
-        background: #ebe8e2;
+        background: #16161a;
+        border: 1px solid var(--border-dark);
         padding: 4px;
         border-radius: 10px;
       }
@@ -131,27 +163,27 @@
         background: transparent;
         padding: 7px 8px;
         border-radius: 7px;
-        font-family: "Inter Tight", sans-serif;
+        font-family: "Manrope", sans-serif;
         font-size: 0.72rem;
-        font-weight: 500;
-        color: var(--muted);
+        font-weight: 600;
+        color: #9e9ea4;
         transition: all 0.2s;
       }
       .mode-btn.active {
-        background: #ffffff;
-        color: var(--fg);
-        box-shadow: 0 2px 8px rgba(24, 24, 28, 0.08);
+        background: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(0, 141, 165, 0.35);
       }
 
       /* Vertical Nav Links */
       .rail-nav-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.62rem;
+        font-family: "DM Mono", monospace;
+        font-size: 0.6rem;
         text-transform: uppercase;
         letter-spacing: 0.16em;
-        color: var(--muted);
+        color: #77777c;
         padding: 0 8px;
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
 
       .rail-nav {
@@ -165,28 +197,28 @@
         align-items: center;
         gap: 10px;
         padding: 9px 10px;
-        border-radius: 10px;
+        border-radius: 9px;
         text-decoration: none;
-        font-size: 0.8rem;
+        font-size: 0.79rem;
         font-weight: 500;
-        color: var(--muted);
+        color: #a1a1a7;
         border-left: 2px solid transparent;
         transition: all 0.2s var(--ease);
       }
       .rail-link:hover {
-        color: var(--fg);
-        background: rgba(24, 24, 28, 0.04);
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.05);
       }
       .rail-link.active {
-        color: var(--primary);
-        background: rgba(231, 0, 0, 0.08);
-        border-left-color: var(--primary);
+        color: var(--primary-on-dark);
+        background: rgba(79, 201, 230, 0.1);
+        border-left-color: var(--primary-on-dark);
         font-weight: 600;
       }
       .rail-num {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.68rem;
-        opacity: 0.75;
+        font-family: "DM Mono", monospace;
+        font-size: 0.66rem;
+        opacity: 0.72;
         min-width: 18px;
       }
 
@@ -194,7 +226,7 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
         padding-top: 14px;
       }
 
@@ -202,8 +234,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #ffffff;
-        border: 1px solid var(--border);
+        background: #141418;
+        border: 1px solid var(--border-dark);
         border-radius: 10px;
         padding: 5px 8px;
       }
@@ -213,7 +245,7 @@
         border-radius: 7px;
         border: 1px solid transparent;
         background: transparent;
-        color: var(--fg);
+        color: #f9f9f7;
         font-size: 0.82rem;
         display: grid;
         place-items: center;
@@ -224,10 +256,10 @@
         color: #ffffff;
       }
       .slide-counter {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.7rem;
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
         letter-spacing: 0.08em;
-        color: var(--muted);
+        color: #9e9ea4;
       }
 
       .btn-demo {
@@ -235,21 +267,24 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        min-height: 38px;
+        min-height: 40px;
         padding: 0 14px;
         border-radius: 10px;
+        font-family: "Manrope", sans-serif;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         text-decoration: none;
-        background: var(--fg);
-        color: #faf9f7;
+        background: linear-gradient(135deg, var(--primary) 0%, #006b7e 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 22px rgba(0, 141, 165, 0.28);
         transition: all 0.25s var(--ease);
       }
       .btn-demo:hover {
-        background: var(--primary);
-        color: #ffffff;
+        background: var(--primary-on-dark);
+        color: var(--obsidian);
+        transform: translateY(-1px);
       }
 
       /* ===================================================================
@@ -297,28 +332,31 @@
       }
 
       .eyebrow {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.72rem;
         font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.18em;
         color: var(--primary);
         margin-bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
       }
       .section-title {
-        font-size: clamp(2.2rem, 4.8vw, 4.3rem);
-        font-weight: 500;
-        line-height: 0.92;
-        letter-spacing: -0.05em;
+        font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
         color: var(--fg);
       }
       .section-title .dot {
         color: var(--primary);
       }
       .section-title em {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-style: italic;
-        font-weight: 400;
+        font-family: "Manrope", sans-serif;
+        font-style: normal;
+        font-weight: 300;
         color: var(--primary);
       }
 
@@ -332,8 +370,8 @@
 
       /* SLIDE 1: HERO */
       .slide-hero {
-        background: #18181c;
-        color: #faf9f7;
+        background: var(--obsidian);
+        color: #f9f9f7;
         justify-content: space-between;
         padding: 44px 4.5vw;
       }
@@ -343,6 +381,7 @@
         background-image: url("https://vmgnext.com/wp-content/uploads/2026/08/project5_photo01-scaled.jpg");
         background-size: cover;
         background-position: center;
+        opacity: 0.42;
         animation: slowZoom 22s ease-out forwards;
       }
       @keyframes slowZoom {
@@ -352,12 +391,12 @@
       .hero-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          to top,
-          rgba(24, 24, 28, 0.94) 0%,
-          rgba(24, 24, 28, 0.62) 55%,
-          rgba(24, 24, 28, 0.72) 100%
-        );
+        background:
+          radial-gradient(circle at 82% 18%, rgba(0, 141, 165, 0.24), transparent 46%),
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to top, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.72) 55%, rgba(9, 9, 11, 0.84) 100%);
+        background-size: auto, 44px 44px, 44px 44px, auto;
       }
       .hero-content {
         position: relative;
@@ -374,26 +413,27 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 16px;
         padding: 12px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.28);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-        font-family: "JetBrains Mono", monospace;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: "DM Mono", monospace;
         font-size: 0.68rem;
         text-transform: uppercase;
         letter-spacing: 0.12em;
+        color: #b4b4b9;
       }
       .hero-title {
-        font-size: clamp(3.2rem, 8.2vw, 7.2rem);
-        font-weight: 200;
-        line-height: 0.88;
-        letter-spacing: -0.05em;
-        text-transform: uppercase;
-        margin: 18px 0 14px;
+        font-size: clamp(2.8rem, 7.2vw, 6.2rem);
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        margin: 18px 0 16px;
+        color: #ffffff;
       }
       .hero-title em {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-style: italic;
+        font-family: "Manrope", sans-serif;
+        font-style: normal;
+        font-weight: 300;
         color: var(--primary-on-dark);
-        text-transform: none;
       }
 
       .hero-kpi-bar {
@@ -403,15 +443,15 @@
         margin-top: 16px;
       }
       .hero-kpi {
-        background: rgba(24, 24, 28, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        backdrop-filter: blur(14px);
-        border-radius: 16px;
+        background: rgba(16, 17, 19, 0.86);
+        border: 1px solid rgba(79, 201, 230, 0.22);
+        backdrop-filter: blur(16px);
+        border-radius: 14px;
         padding: 16px 18px;
       }
       .hero-kpi-val {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 1.35rem;
+        font-family: "DM Mono", monospace;
+        font-size: 1.25rem;
         font-weight: 500;
         color: var(--primary-on-dark);
       }
@@ -451,9 +491,9 @@
         box-shadow: 0 18px 40px -24px rgba(24, 24, 28, 0.2);
       }
       .stat-card.dark {
-        background: #18181c;
-        border-color: #18181c;
-        color: #faf9f7;
+        background: var(--obsidian);
+        border-color: var(--border-dark);
+        color: #f9f9f7;
       }
       .big-stat {
         font-size: clamp(1.85rem, 3vw, 2.75rem);
@@ -488,7 +528,7 @@
         border-radius: 16px;
         overflow: hidden;
         border: 1px solid var(--border);
-        background: #18181c;
+        background: var(--obsidian);
         aspect-ratio: 16 / 10;
       }
       .img-card img {
@@ -517,16 +557,18 @@
         gap: 6px;
         padding: 4px 11px;
         border-radius: 999px;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.64rem;
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        background: rgba(231, 0, 0, 0.1);
+        background: rgba(0, 141, 165, 0.1);
         color: var(--primary);
+        border: 1px solid rgba(0, 141, 165, 0.22);
         width: fit-content;
       }
       .badge.dark-badge {
-        background: rgba(255, 92, 92, 0.18);
+        background: rgba(79, 201, 230, 0.14);
+        border: 1px solid rgba(79, 201, 230, 0.3);
         color: var(--primary-on-dark);
       }
 
@@ -564,7 +606,7 @@
         gap: 16px;
       }
       .phase-num {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.14em;
@@ -574,7 +616,7 @@
         justify-content: space-between;
       }
       .phase-week {
-        background: #18181c;
+        background: var(--obsidian);
         color: #faf9f7;
         padding: 3px 10px;
         border-radius: 999px;
@@ -593,8 +635,10 @@
 
       /* Dark Slide & Interactive Quote */
       .slide-dark {
-        background: #18181c;
-        color: #f5f3ef;
+        background:
+          radial-gradient(circle at 88% 14%, rgba(0, 141, 165, 0.16), transparent 44%),
+          var(--obsidian);
+        color: #f9f9f7;
       }
       .slide-dark .eyebrow,
       .slide-dark .section-title .dot,
@@ -602,10 +646,10 @@
         color: var(--primary-on-dark);
       }
       .slide-dark .section-title {
-        color: #f5f3ef;
+        color: #f9f9f7;
       }
       .slide-dark .header-sub {
-        color: #b8bdc4;
+        color: #a8a8ae;
       }
 
       .module-toggle {
@@ -615,14 +659,14 @@
         gap: 14px;
         padding: 15px 18px;
         border-radius: 14px;
-        border: 1px solid #33363b;
-        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-dark);
+        background: rgba(255, 255, 255, 0.03);
         transition: all 0.25s;
         margin-bottom: 10px;
       }
       .module-toggle.active {
         border-color: var(--primary-on-dark);
-        background: rgba(231, 0, 0, 0.14);
+        background: rgba(0, 141, 165, 0.16);
       }
       .module-toggle input {
         width: 18px;
@@ -631,21 +675,22 @@
         flex-shrink: 0;
       }
       .mono-price {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-weight: 500;
         white-space: nowrap;
       }
 
       .quote-box {
-        background: #faf9f7;
-        color: #18181c;
+        background: #ffffff;
+        color: var(--obsidian);
         border-radius: 20px;
+        border: 1px solid var(--border);
         padding: 28px;
-        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
       }
       .quote-total {
         font-size: clamp(2.2rem, 4vw, 3.3rem);
-        font-weight: 500;
+        font-weight: 700;
         letter-spacing: -0.05em;
         color: var(--primary);
         line-height: 1;
@@ -653,7 +698,7 @@
       }
 
       /* ===================================================================
-         FORMAL PROPOSAL DOCUMENT (propuesta_comercial.md FORMATTED)
+         FORMAL PROPOSAL DOCUMENT — UANIFY EXECUTIVE SHEET
          =================================================================== */
       .formal-doc-wrapper {
         display: none;
@@ -671,20 +716,31 @@
         margin: 0 auto;
         background: #ffffff;
         border: 1px solid var(--border);
+        border-top: 4px solid var(--primary);
         border-radius: 16px;
         padding: 52px 60px;
-        box-shadow: 0 24px 60px -28px rgba(24, 24, 28, 0.25);
+        box-shadow: 0 24px 60px -28px rgba(9, 9, 11, 0.2);
         color: var(--fg);
       }
 
       .doc-letterhead {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: center;
         gap: 24px;
         padding-bottom: 22px;
-        border-bottom: 2px solid var(--fg);
+        border-bottom: 2px solid var(--obsidian);
         margin-bottom: 26px;
+      }
+      .doc-uanify-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .doc-uanify-brand img {
+        height: 26px;
+        width: auto;
+        display: block;
       }
       .doc-brand {
         font-size: 2rem;
@@ -697,7 +753,7 @@
       }
       .doc-meta-box {
         text-align: right;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.72rem;
         color: var(--muted);
         line-height: 1.6;
@@ -724,7 +780,7 @@
       }
       .doc-meta-item small {
         display: block;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.65rem;
         text-transform: uppercase;
         letter-spacing: 0.12em;
@@ -808,7 +864,7 @@
       }
       .doc-table th {
         text-align: left;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.68rem;
         text-transform: uppercase;
         letter-spacing: 0.12em;
@@ -832,13 +888,13 @@
       }
       .doc-table .num-col {
         text-align: center;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         white-space: nowrap;
         color: var(--fg);
       }
 
       code {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "DM Mono", monospace;
         font-size: 0.84em;
         background: var(--card);
         padding: 2px 6px;
@@ -858,7 +914,7 @@
         left: -130%;
         width: 60%;
         height: 100%;
-        background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.14), rgba(231, 0, 0, 0.08), transparent);
+        background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.14), rgba(79, 201, 230, 0.14), transparent);
         transform: skewX(-20deg);
         transition: left 0.7s var(--ease);
         pointer-events: none;
@@ -918,7 +974,7 @@
           font-size: 0.74rem;
           border-left: none;
           border-bottom: 2px solid transparent;
-          background: rgba(24, 24, 28, 0.04);
+          background: rgba(255, 255, 255, 0.06);
         }
         .rail-link.active {
           border-left-color: transparent;
@@ -963,8 +1019,14 @@
     <aside class="left-rail" aria-label="Proposal Navigation">
       <div class="rail-top">
         <div class="brand-block">
-          <a href="#s1" onclick="setDocMode(false)" class="brand">VMG NeXT<span>.</span></a>
-          <div class="brand-sub">Commercial Proposal</div>
+          <a href="#s1" onclick="setDocMode(false)" class="uanify-rail-logo" title="Uanify Software Engineering">
+            <img src="https://uanify.com/images/logo.svg" alt="Uanify" />
+          </a>
+          <div class="uanify-studio-tag">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Proposal · VMG NeXT</span>
+          </div>
+          <div class="brand-sub">Software &amp; AI Engineering</div>
         </div>
 
         <div class="mode-switch" role="tablist" aria-label="Switch View Mode">
@@ -1137,7 +1199,7 @@
                   <span class="badge">What Changes vs. Today</span>
                   <strong style="font-size: 0.9rem">Direct Advantage Over Current <code>vmgnext.com</code> WordPress Setup</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); font-weight: 700">100% Ownership · Zero Lock-In</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--primary); font-weight: 700">100% Ownership · Zero Lock-In</span>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; font-size: 0.78rem; line-height: 1.4">
                 <div style="padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border)">
@@ -1181,21 +1243,21 @@
                 <div class="img-card" style="aspect-ratio: 4/5">
                   <img src="https://vmgnext.com/wp-content/uploads/2026/08/project5_photo01-scaled.jpg" alt="8 Projects" />
                   <div class="img-card-overlay">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">$30K – $5.5M</span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">$30K – $5.5M</span>
                     <strong style="font-size: 0.96rem; margin-top: 2px">8 Projects + Lightbox</strong>
                   </div>
                 </div>
                 <div class="img-card" style="aspect-ratio: 4/5">
                   <img src="https://vmgnext.com/wp-content/uploads/2026/02/Services_resto2.jpg" alt="Restoration Division" />
                   <div class="img-card-overlay">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">29 Project Photos</span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">29 Project Photos</span>
                     <strong style="font-size: 0.96rem; margin-top: 2px">Restoration Division</strong>
                   </div>
                 </div>
                 <div class="img-card" style="aspect-ratio: 4/5">
                   <img src="https://vmgnext.com/wp-content/uploads/2025/07/tilt-up.png" alt="Careers & Services" />
                   <div class="img-card-overlay">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">Cardone Style</span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--primary-on-dark)">Cardone Style</span>
                     <strong style="font-size: 0.96rem; margin-top: 2px">Careers + 3 Videos</strong>
                   </div>
                 </div>
@@ -1225,7 +1287,7 @@
               </div>
 
               <div style="background: #faf9f7; color: #18181c; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary)">
+                <div style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary)">
                   Automated Preconstruction Lead Pipeline
                 </div>
                 <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font-size: 0.78rem; color: var(--body)">
@@ -1264,7 +1326,7 @@
             <div class="stat-card col-6" style="border-color: var(--primary); background: #ffffff">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
                 <span class="badge">Included in Base Platform ($1,450 USD)</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary)">/admin → AI Blog</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--primary)">/admin → AI Blog</span>
               </div>
 
               <div>
@@ -1466,7 +1528,7 @@
 
           <div class="grid-12" style="align-items: start">
             <div class="col-7">
-              <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
+              <p style="font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
                 A. Base Platform + Team 360° CMS + AI Blog Auto-Publisher (Required Core)
               </p>
               <div class="module-toggle active" style="cursor: default; margin-bottom: 16px">
@@ -1479,7 +1541,7 @@
                 <span class="mono-price" style="color: #ffffff; font-size: 1rem">$1,450 USD</span>
               </div>
 
-              <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
+              <p style="font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
                 B. Optional Configurable Modules (Full Autonomy &amp; Commercial Automation)
               </p>
 
@@ -1520,7 +1582,7 @@
             <div class="quote-box col-5">
               <div style="display: flex; align-items: center; justify-content: space-between">
                 <span class="badge">Total Investment</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted)">One-Time · Turnkey Delivery</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted)">One-Time · Turnkey Delivery</span>
               </div>
               <div class="quote-total" id="totalAmount">$2,300 USD</div>
               <p style="font-size: 0.78rem; color: var(--muted); font-weight: 500" id="packageLabel">
@@ -1529,11 +1591,11 @@
 
               <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
                 <div style="background: #ffffff; border: 1px solid var(--border); padding: 11px; border-radius: 12px">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">30% Deposit</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">30% Deposit</span>
                   <div style="font-size: 1.15rem; font-weight: 600; color: var(--fg); margin-top: 2px" id="anticipoAmount">$690 USD</div>
                 </div>
                 <div style="background: #ffffff; border: 1px solid var(--border); padding: 11px; border-radius: 12px">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">70% Upon Delivery</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">70% Upon Delivery</span>
                   <div style="font-size: 1.15rem; font-weight: 600; color: var(--fg); margin-top: 2px" id="entregaAmount">$1,610 USD</div>
                 </div>
               </div>
@@ -1565,14 +1627,20 @@
       <article class="formal-sheet">
         <header class="doc-letterhead">
           <div>
-            <div class="doc-brand">VMG NeXT<span>.</span></div>
-            <p style="font-size: 0.8rem; color: var(--muted); margin-top: 4px">
-              7370 S Creek Rd. STE 204, Sandy, Utah 84093 · Salt Lake City &amp; Park City
+            <div class="doc-uanify-brand">
+              <img src="https://uanify.com/images/logo.svg" alt="Uanify" />
+              <span style="color: var(--border)">|</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); font-weight: 500">
+                Software Engineering &amp; AI Studio
+              </span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--muted); margin-top: 8px">
+              Prepared for <strong>VMG NeXT Construction</strong> · Sandy, Utah · Salt Lake City &amp; Park City
             </p>
           </div>
           <div class="doc-meta-box">
             <div>TECHNICAL &amp; COMMERCIAL PROPOSAL</div>
-            <div>FULL-STACK REBUILD &amp; AI SUITE</div>
+            <div>UTAH SEO EVOLUTION &amp; AI SUITE</div>
           </div>
         </header>
 
