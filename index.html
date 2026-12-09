@@ -10,6 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
     <style>
       :root {
         --bg: #f9f9f7;
@@ -1766,13 +1767,13 @@
     <section class="formal-doc-wrapper" aria-label="Formatted Technical & Commercial Proposal">
       <div class="doc-toolbar">
         <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em">
-          Document View · Print-Ready Format
+          Document View · Executive Proposal
         </span>
-        <button type="button" class="btn-doc-pdf" onclick="window.print()">
-          Export / Save as PDF ↓
+        <button type="button" class="btn-doc-pdf" id="btnDownloadPdf" onclick="downloadProposalPdf()">
+          Download PDF ↓
         </button>
       </div>
-      <article class="formal-sheet">
+      <article class="formal-sheet" id="proposalPdfSheet">
         <header class="doc-letterhead">
           <div>
             <div class="doc-uanify-brand">
@@ -2133,6 +2134,35 @@
         { threshold: 0.1 }
       );
       animTargets.forEach((el) => deckObs.observe(el));
+
+      async function downloadProposalPdf() {
+        const btn = document.getElementById("btnDownloadPdf");
+        const sheet = document.getElementById("proposalPdfSheet");
+        if (!sheet) return;
+        if (typeof window.html2pdf !== "function") {
+          window.print();
+          return;
+        }
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Generating PDF...";
+        try {
+          const opt = {
+            margin: [10, 10, 10, 10],
+            filename: "Uanify_Proposal_VMG_NeXT_Construction.pdf",
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: "mm", format: "letter", orientation: "portrait" },
+            pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+          };
+          await window.html2pdf().set(opt).from(sheet).save();
+        } catch {
+          window.print();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
     </script>
   </body>
 </html>
