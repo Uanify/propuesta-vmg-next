@@ -952,6 +952,65 @@
         -webkit-overflow-scrolling: touch;
       }
 
+      .btn-doc-pdf {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 9px;
+        border: 1px solid var(--primary);
+        background: var(--primary);
+        color: #ffffff;
+        font-family: "Manrope", sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: all 0.2s var(--ease);
+      }
+      .btn-doc-pdf:hover {
+        background: var(--obsidian);
+        border-color: var(--obsidian);
+      }
+      .doc-toolbar {
+        max-width: 920px;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      @media print {
+        @page {
+          margin: 14mm;
+          size: letter;
+        }
+        html, body {
+          background: #ffffff !important;
+          scroll-snap-type: none !important;
+        }
+        .left-rail,
+        .progress-bar,
+        .deck-view,
+        .doc-toolbar {
+          display: none !important;
+        }
+        .formal-doc-wrapper {
+          display: block !important;
+          margin-left: 0 !important;
+          width: 100% !important;
+          padding: 0 !important;
+        }
+        .formal-sheet {
+          max-width: 100% !important;
+          border: none !important;
+          border-top: 3px solid var(--primary) !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+        }
+      }
+
       @media (max-width: 980px) {
         html { scroll-snap-type: none; }
         .left-rail {
@@ -1533,100 +1592,90 @@
         <div class="container">
           <div class="slide-header">
             <div>
-              <p class="eyebrow">08 — Commercial Model &amp; Payment Terms</p>
-              <h2 class="section-title">Transparent modular <em>investment</em><span class="dot">.</span></h2>
+              <p class="eyebrow">08 — All-Inclusive Commercial Model &amp; Guarantee</p>
+              <h2 class="section-title">All-inclusive <em>$1,450 USD</em><span class="dot">.</span></h2>
             </div>
             <p class="header-sub">
-              Toggle optional modules on or off to customize your scope and calculate the investment in real time.
+              Every CMS, AI SEO engine, portfolio, API bridge &amp; Google Pack included for one flat launch fee.
             </p>
           </div>
 
           <div class="grid-12" style="align-items: start">
             <div class="col-7">
               <p style="font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
-                A. Base Platform + Team 360° CMS + AI Blog Auto-Publisher (Required Core)
+                A. Complete Turnkey Platform + Google Growth Pack + Guarantee (Included)
               </p>
-              <div class="module-toggle active" style="cursor: default; margin-bottom: 16px">
+              <div class="module-toggle active" style="cursor: default; margin-bottom: 14px">
                 <div>
-                  <strong style="font-size: 0.98rem; color: #ffffff">Base Web Platform + Team 360° CMS + AI Blog Studio</strong>
-                  <p style="font-size: 0.78rem; color: #d6d3cd; margin-top: 3px">
-                    Exact 1:1 visual replica, $0/mo Cloud Hosting, full Team Members 360° Manager (photos, bios, 1-click hide/show), and AI prompt-to-publish blog engine.
+                  <strong style="font-size: 0.98rem; color: #ffffff">All-Inclusive VMG NeXT Web Platform, AI SEO &amp; CMS Suite</strong>
+                  <p style="font-size: 0.77rem; color: #d6d3cd; margin-top: 4px; line-height: 1.5">
+                    Includes: Full Site + Sticky Navbar &amp; Services Bento Cards · Team 360° CMS (22 profiles) · AI Blog Studio &amp; Split Composer · Projects &amp; Restoration Manager · Estimating API (<code>ocv1_...</code>) &amp; CRM · Careers ATS · <strong>Google Growth &amp; Utah Local Pack</strong> (Search Console, GA4, Rich Results, Maps) · <strong>60-Day SEO Reach Guarantee</strong>.
                   </p>
                 </div>
-                <span class="mono-price" style="color: #ffffff; font-size: 1rem">$1,450 USD</span>
+                <div style="text-align: right; flex-shrink: 0">
+                  <div style="font-family: 'DM Mono', monospace; font-size: 0.7rem; text-decoration: line-through; color: #8f8f96">$2,300 USD</div>
+                  <span class="mono-price" style="color: var(--primary-on-dark); font-size: 1.05rem">$1,450 USD</span>
+                </div>
               </div>
 
               <p style="font-family: 'DM Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary-on-dark); margin-bottom: 8px">
-                B. Optional Configurable Modules (Full Autonomy &amp; Commercial Automation)
+                B. Optional Paid-Traffic Add-On (If Desired Later)
               </p>
 
-              <label class="module-toggle active" id="row-mod1">
+              <label class="module-toggle" id="row-mod1">
                 <div style="display: flex; align-items: center; gap: 12px">
-                  <input type="checkbox" checked onchange="recalcQuote()" id="mod1" data-price="350" />
+                  <input type="checkbox" onchange="recalcQuote()" id="mod1" data-price="250" />
                   <div>
-                    <strong style="color: #ffffff; font-size: 0.92rem">1. Dynamic Projects &amp; Restoration Gallery Manager</strong>
-                    <p style="font-size: 0.76rem; color: #d6d3cd">Add, edit, and manage projects ($30K–$5.5M), SF, GC, multi-photo Lightbox, and Restoration gallery in <code>/admin</code>.</p>
+                    <strong style="color: #ffffff; font-size: 0.92rem">Google Ads Utah Campaign &amp; Conversion Setup (Optional)</strong>
+                    <p style="font-size: 0.76rem; color: #d6d3cd">Account architecture, conversion tracking for estimating calls, and initial Utah commercial concrete search campaign setup (ad spend paid directly to Google).</p>
                   </div>
                 </div>
-                <span class="mono-price" style="color: var(--primary-on-dark)">+$350 USD</span>
+                <span class="mono-price" style="color: var(--primary-on-dark)">+$250 USD</span>
               </label>
 
-              <label class="module-toggle active" id="row-mod2">
-                <div style="display: flex; align-items: center; gap: 12px">
-                  <input type="checkbox" checked onchange="recalcQuote()" id="mod2" data-price="280" />
-                  <div>
-                    <strong style="color: #ffffff; font-size: 0.92rem">2. Estimating Software API Integration (<code>ocv1_...</code>) &amp; CRM</strong>
-                    <p style="font-size: 0.76rem; color: #d6d3cd">Connect all <em>Request Consultation</em> buttons to your estimating software API key + Lead CRM in <code>/admin</code>.</p>
-                  </div>
+              <div class="stat-card dark" style="padding: 14px 16px; margin-top: 10px; gap: 6px">
+                <div style="font-family: 'DM Mono', monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--primary-on-dark)">
+                  Written Technical &amp; SEO Reach Guarantee
                 </div>
-                <span class="mono-price" style="color: var(--primary-on-dark)">+$280 USD</span>
-              </label>
-
-              <label class="module-toggle active" id="row-mod3">
-                <div style="display: flex; align-items: center; gap: 12px">
-                  <input type="checkbox" checked onchange="recalcQuote()" id="mod3" data-price="220" />
-                  <div>
-                    <strong style="color: #ffffff; font-size: 0.92rem">3. Dynamic Careers ATS Portal &amp; Google Jobs Schema</strong>
-                    <p style="font-size: 0.76rem; color: #d6d3cd">Cardone-inspired Careers layout, vertical team video testimonials, and job posting manager in <code>/admin</code>.</p>
-                  </div>
-                </div>
-                <span class="mono-price" style="color: var(--primary-on-dark)">+$220 USD</span>
-              </label>
+                <p style="font-size: 0.78rem; color: #d6d3cd; line-height: 1.45">
+                  90+ PageSpeed, zero 404s (301 redirects from current WordPress URLs), and if publishing 2 AI blogs/week for 60 days does not increase Utah Search Console impressions &amp; clicks, we deliver an extra on-page SEO optimization sprint at <strong>$0 cost</strong>.
+                </p>
+              </div>
             </div>
 
             <div class="quote-box col-5">
               <div style="display: flex; align-items: center; justify-content: space-between">
-                <span class="badge">Total Investment</span>
-                <span style="font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted)">One-Time · Turnkey Delivery</span>
+                <span class="badge">All-Inclusive Rate</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted)">Save $850 USD · Turnkey</span>
               </div>
-              <div class="quote-total" id="totalAmount">$2,300 USD</div>
-              <p style="font-size: 0.78rem; color: var(--muted); font-weight: 500" id="packageLabel">
-                Full Turnkey Suite (Complete Autonomy &amp; Automation)
+              <div class="quote-total" id="totalAmount">$1,450 USD</div>
+              <p style="font-size: 0.78rem; color: var(--muted); font-weight: 600" id="packageLabel">
+                Complete Turnkey Suite + Google Pack + 60-Day SEO Guarantee
               </p>
 
               <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
                 <div style="background: #ffffff; border: 1px solid var(--border); padding: 11px; border-radius: 12px">
                   <span style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">30% Deposit</span>
-                  <div style="font-size: 1.15rem; font-weight: 600; color: var(--fg); margin-top: 2px" id="anticipoAmount">$690 USD</div>
+                  <div style="font-size: 1.15rem; font-weight: 700; color: var(--fg); margin-top: 2px" id="anticipoAmount">$435 USD</div>
                 </div>
                 <div style="background: #ffffff; border: 1px solid var(--border); padding: 11px; border-radius: 12px">
-                  <span style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">70% Upon Delivery</span>
-                  <div style="font-size: 1.15rem; font-weight: 600; color: var(--fg); margin-top: 2px" id="entregaAmount">$1,610 USD</div>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 0.64rem; text-transform: uppercase; color: var(--muted)">70% Upon Go-Live</span>
+                  <div style="font-size: 1.15rem; font-weight: 700; color: var(--fg); margin-top: 2px" id="entregaAmount">$1,015 USD</div>
                 </div>
               </div>
 
               <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 7px; font-size: 0.76rem; color: var(--body)">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 5px">
-                  <span>Initial Content Migration</span>
-                  <strong>22 Profiles + 8 Projects + 29 Resto Photos</strong>
+                  <span>Included Content Migration</span>
+                  <strong>22 Team + 8 Projects + 29 Resto Photos</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 5px">
-                  <span>Servers / Hosting / Database</span>
-                  <strong style="color: var(--primary)">$0 USD / month (Replaces SiteGround)</strong>
+                  <span>Web &amp; DB Hosting</span>
+                  <strong style="color: var(--primary)">$0 USD / mo (GitHub + Firebase Spark)</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between">
-                  <span>Custom Domain <code>vmgnext.com</code></span>
-                  <strong>Existing Domain ($0 extra cost)</strong>
+                  <span>Corporate Email Check</span>
+                  <strong>Verified prior to SiteGround retirement</strong>
                 </div>
               </div>
             </div>
@@ -1639,6 +1688,14 @@
     <!-- VIEW 2: FULL FORMATTED PROPOSAL DOCUMENT (propuesta_comercial.md) -->
     <!-- =================================================================== -->
     <section class="formal-doc-wrapper" aria-label="Formatted Technical & Commercial Proposal">
+      <div class="doc-toolbar">
+        <span style="font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em">
+          Document View · Print-Ready Format
+        </span>
+        <button type="button" class="btn-doc-pdf" onclick="window.print()">
+          Export / Save as PDF ↓
+        </button>
+      </div>
       <article class="formal-sheet">
         <header class="doc-letterhead">
           <div>
@@ -1782,14 +1839,13 @@
           </ul>
         </div>
 
-        <!-- 6. Cloud Architecture -->
+        <!-- 6. Cloud Architecture & Google Pack -->
         <div class="doc-section" id="d6">
-          <h2 class="doc-h2">6. Technology Stack &amp; $0/Month Cloud Architecture</h2>
+          <h2 class="doc-h2">6. Google Growth Pack, $0/Month Cloud &amp; SiteGround Replacement</h2>
           <ul class="doc-list">
-            <li><strong>Frontend:</strong> React 19 + Vite + TypeScript + Original VMG NeXT Theme CSS &amp; Bootstrap 5.</li>
-            <li><strong>Database &amp; Persistence:</strong> Google Cloud Firestore + LocalStorage Sync (Perpetual $0 USD Spark Tier).</li>
-            <li><strong>Media Storage ($0 USD):</strong> Automated in-browser Canvas WebP compression (~150 KB/photo).</li>
-            <li><strong>Hosting, Repository &amp; SSL:</strong> GitHub Repository + Global Edge CDN with automated SSL ($0 USD/month).</li>
+            <li><strong>Google Growth &amp; Utah Local SEO Pack (Included):</strong> Domain verification in <strong>Google Search Console</strong> with automatic XML sitemap, <strong>Google Analytics 4 (GA4)</strong> conversion events (estimate submissions &amp; phone clicks), validated <strong>JSON-LD Schema.org</strong> (<code>LocalBusiness</code>, <code>BlogPosting</code>, <code>JobPosting</code> for Google Jobs), and <strong>Google Business Profile</strong> alignment for Salt Lake City &amp; Park City Maps visibility.</li>
+            <li><strong>What Replaces SiteGround (~$360–$600/yr savings):</strong> Web hosting moves to <strong>GitHub Global Edge CDN + HTTPS ($0/mo)</strong>, database moves to <strong>Google Firebase Spark ($0/mo — 50,000 reads/day &amp; 20,000 writes/day)</strong>, and images use in-browser WebP compression (~150 KB/photo).</li>
+            <li><strong>Corporate Email Verification Note:</strong> Before retiring SiteGround completely, we will confirm where <code>@vmgnext.com</code> email mailboxes are hosted (Google Workspace, Microsoft 365, or SiteGround) so DNS cutover causes zero email interruption.</li>
           </ul>
         </div>
 
@@ -1839,67 +1895,46 @@
           </ul>
         </div>
 
-        <!-- 8. Commercial Model & Investment -->
+        <!-- 8. Commercial Model, Guarantee & Investment -->
         <div class="doc-section" id="d8">
-          <h2 class="doc-h2">8. Commercial Model, Modular Investment &amp; Payment Terms</h2>
+          <h2 class="doc-h2">8. All-Inclusive Investment ($1,450 USD), Guarantee &amp; Payment Terms</h2>
 
-          <h3 class="doc-h3">A. Base Platform + Team 360° CMS &amp; AI Blog Studio <em>(Required Core)</em></h3>
           <table class="doc-table">
             <thead>
               <tr>
                 <th>Package</th>
-                <th>Technical Scope Included</th>
+                <th>Complete Scope Included</th>
                 <th class="num-col">Investment</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Base Web Platform + Team 360° CMS + AI Blog Studio</strong></td>
-                <td>Exact 1:1 visual replica of <code>vmgnext.com</code>, PHP-immune architecture, $0/month Cloud Hosting, Team Members 360° Manager (photos, bios, 1-click hide/show), and AI Blog Studio (prompt-to-published SEO articles in 1 click).</td>
-                <td class="num-col"><strong>$1,450 USD</strong></td>
+                <td><strong>All-Inclusive VMG NeXT Web Platform &amp; Utah SEO Suite</strong></td>
+                <td>Full Site + Sticky Navbar &amp; Services Bento Cards + PHP-immune React/TypeScript build + $0/mo Cloud Hosting + <strong>Team 360° CMS</strong> + <strong>AI Blog Studio &amp; Split Composer</strong> + <strong>Projects &amp; Restoration Manager</strong> + <strong>Estimating API (<code>ocv1_...</code>) &amp; Lead CRM</strong> + <strong>Careers ATS</strong> + <strong>Google Utah Growth Pack</strong>.</td>
+                <td class="num-col">
+                  <span style="text-decoration: line-through; color: var(--muted); font-size: 0.78rem">$2,300</span><br />
+                  <strong style="color: var(--primary)">$1,450 USD</strong>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Optional Add-On: Google Ads Campaign Setup</strong></td>
+                <td>Initial Google Ads account structure, Utah commercial concrete search campaign setup, and call/estimate conversion tracking (ad spend paid directly to Google).</td>
+                <td class="num-col">+$250 USD <em>(Optional)</em></td>
               </tr>
             </tbody>
           </table>
 
-          <h3 class="doc-h3">B. Optional Configurable Modules <em>(For Full Autonomy &amp; Commercial Automation)</em></h3>
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>Optional Module</th>
-                <th>Technical Scope Included</th>
-                <th class="num-col">Module Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Dynamic Projects &amp; Restoration Gallery Manager</strong></td>
-                <td>Add, edit, filter by market, manage budget tiers (<code>$30K–$5.5M</code>), <code>SF</code>, <code>GC</code>, multi-photo Lightbox, and Restoration gallery from <code>/admin</code></td>
-                <td class="num-col">+$350 USD</td>
-              </tr>
-              <tr>
-                <td><strong>2. Estimating Software API Integration (<code>ocv1_...</code>) &amp; CRM</strong></td>
-                <td>Connect all <em>Request Consultation</em> buttons to estimating software via API Key + Lead CRM inbox in <code>/admin</code></td>
-                <td class="num-col">+$280 USD</td>
-              </tr>
-              <tr>
-                <td><strong>3. Dynamic Careers ATS Portal &amp; Google Jobs Schema</strong></td>
-                <td>Cardone-inspired Careers design, vertical team video testimonials, job posting manager in <code>/admin</code>, and Google Jobs schema</td>
-                <td class="num-col">+$220 USD</td>
-              </tr>
-              <tr class="total-row">
-                <td><strong>OPTIONAL MODULES SUBTOTAL</strong></td>
-                <td><strong>Complete portfolio, estimating pipeline, and recruitment automation</strong></td>
-                <td class="num-col" style="color: var(--primary)"><strong>+$850 USD</strong></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3 class="doc-h3">Total Investment Summary &amp; Payment Schedule</h3>
+          <h3 class="doc-h3">Written Technical &amp; SEO Reach Guarantee</h3>
           <ul class="doc-list">
-            <li><strong>Full Turnkey Suite (Base Platform + All 3 Optional Modules):</strong> <strong>$2,300 USD</strong> <em>(One-time payment)</em></li>
-            <li><strong>Essential Core Package (Base Platform + Team 360° CMS + AI Blog Studio):</strong> <strong>$1,450 USD</strong> <em>(One-time payment)</em></li>
-            <li><strong>Monthly Server / Hosting Maintenance Cost:</strong> <strong>$0 USD / month</strong> <em>(Direct savings of ~$360–$600 USD/year in SiteGround fees)</em>.</li>
-            <li><strong>Payment Schedule:</strong> <strong>30% Deposit</strong> upon kickoff ($690 USD Full Suite / $435 USD Essential Core) and <strong>70% Upon Final Delivery</strong> ($1,610 USD Full Suite / $1,015 USD Essential Core).</li>
+            <li><strong>Day-1 Technical &amp; Indexation Guarantee:</strong> 90+ Google PageSpeed (Desktop), zero broken 404 URLs (301 redirect map from current WordPress links), and validated Google Rich Results Schema.org markup.</li>
+            <li><strong>60-Day Utah SEO Reach Guarantee:</strong> If VMG NeXT publishes at least 2 articles per week via the AI Blog Studio during the first 60 days and Google Search Console does not show measurable growth in Utah impressions and clicks over baseline, we include an extra on-page SEO optimization sprint at <strong>$0 additional cost</strong>.</li>
+          </ul>
+
+          <h3 class="doc-h3">Payment Schedule</h3>
+          <ul class="doc-list">
+            <li><strong>All-Inclusive Development Total:</strong> <strong>$1,450 USD</strong> <em>(One-time flat fee · Save $850 vs. $2,300 modular rate)</em>.</li>
+            <li><strong>Monthly Platform &amp; Database Cost:</strong> <strong>$0 USD / month</strong> <em>(GitHub Global Edge CDN + Firebase Spark)</em>.</li>
+            <li><strong>Payment Terms:</strong> <strong>30% Deposit ($435 USD)</strong> upon kickoff and <strong>70% Upon Final Delivery &amp; Go-Live ($1,015 USD)</strong> on <code>vmgnext.com</code>.</li>
           </ul>
         </div>
       </article>
@@ -1981,27 +2016,21 @@
 
       function recalcQuote() {
         let total = 1450;
-        let count = 0;
-        ["mod1", "mod2", "mod3"].forEach((id) => {
-          const el = document.getElementById(id);
-          const row = document.getElementById("row-" + id);
-          if (el.checked) {
-            total += Number(el.dataset.price);
-            count++;
-            row.classList.add("active");
-          } else {
-            row.classList.remove("active");
-          }
-        });
+        const el = document.getElementById("mod1");
+        const row = document.getElementById("row-mod1");
+        const hasAds = Boolean(el && el.checked);
+        if (hasAds) {
+          total += Number(el.dataset.price);
+          row?.classList.add("active");
+        } else {
+          row?.classList.remove("active");
+        }
         document.getElementById("totalAmount").textContent = fmt(total);
         document.getElementById("anticipoAmount").textContent = fmt(Math.round(total * 0.3));
         document.getElementById("entregaAmount").textContent = fmt(Math.round(total * 0.7));
-        document.getElementById("packageLabel").textContent =
-          count === 3
-            ? "Full Turnkey Suite (Complete Autonomy & Automation)"
-            : count === 0
-              ? "Essential Core Package (Base Platform + Team 360° + AI Blog Studio)"
-              : `Base Platform + ${count} Optional Module(s)`;
+        document.getElementById("packageLabel").textContent = hasAds
+          ? "Complete Turnkey Suite + Google Ads Utah Campaign Setup"
+          : "Complete Turnkey Suite + Google Pack + 60-Day SEO Guarantee";
       }
 
       // Staggered Scroll-Reveal for Proposal Deck & Document
